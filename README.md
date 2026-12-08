@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://tessera-xi-gold.vercel.app"><strong>Live App</strong></a> ·
+  <a href="https://tessera-xi-gold.vercel.app/judge"><strong>Judge Lab (Zero-Wallet Audit)</strong></a> ·
+  <a href="https://explorer-test.qday.info/address/0x9ae827ED2f037224a25Aebb0dF30a933aa61264D"><strong>Blockscout Contract</strong></a>
+</p>
+
+<p align="center">
   <code>Network: QDay Aevum (44005)</code> ·
   <code>Identity: ERC-8004</code> ·
   <code>Gasless: EIP-3009</code> ·
@@ -31,12 +37,12 @@ Raw `0x` hex addresses make users vulnerable to **address poisoning** and clipbo
 
 ## Application Routes
 
-| Route | Purpose |
-| :--- | :--- |
-| **`/` (Overview)** | Product introduction, interactive **Branching Circuit Pipeline** (`Valid Match` vs `Poisoned Spoof`), target personas, architecture showcase, and comparison matrix. |
-| **`/app` (App Console)** | Full wallet-connected user flow: 3-step verified `Send`, `My Handles` (claim, live availability check, interactive owned-handle selector, wallet rotation, pause/resume), and `Activity` on-chain receipt ledger. |
-| **`/judge` (Judge Lab)** | **Zero-wallet live security audit suite.** Judges can run 4 live RPC/relayer vectors (`VEC-01` to `VEC-04`) and a **1-Byte Address Spoof Tester** directly against QDay Aevum without MetaMask or testnet gas. |
-| **`/api/relay`** | Server-side EIP-3009 relayer endpoint executing `payVerifiedGasless()` and live revert proofs against QDay Aevum RPC. |
+| Route | Live URL | Purpose |
+| :--- | :--- | :--- |
+| **`/` (Overview)** | [tessera-xi-gold.vercel.app](https://tessera-xi-gold.vercel.app) | Product introduction, interactive **Branching Circuit Pipeline** (`Valid Match` vs `Poisoned Spoof`), target personas, architecture showcase, and comparison matrix. |
+| **`/app` (App Console)** | [tessera-xi-gold.vercel.app/app](https://tessera-xi-gold.vercel.app/app) | Full wallet-connected user flow: 3-step verified `Send`, `My Handles` (claim, live availability check, interactive owned-handle selector, wallet rotation, pause/resume), and `Activity` on-chain receipt ledger. |
+| **`/judge` (Judge Lab)** | [tessera-xi-gold.vercel.app/judge](https://tessera-xi-gold.vercel.app/judge) | **Zero-wallet live security audit suite.** Judges can run 4 live RPC/relayer vectors (`VEC-01` to `VEC-04`) and a **1-Byte Address Spoof Tester** directly against QDay Aevum without MetaMask or testnet gas. |
+| **`/api/relay`** | `/api/relay` | Server-side EIP-3009 relayer endpoint executing `payVerifiedGasless()` and live revert proofs against QDay Aevum RPC. |
 
 ---
 
@@ -56,7 +62,7 @@ Raw `0x` hex addresses make users vulnerable to **address poisoning** and clipbo
 
 ## Judge Lab — Live Verification Vectors
 
-Open `/judge` and click **Run All 4 Live Vectors** to verify live EVM behavior with zero wallet setup:
+Open [Judge Lab](https://tessera-xi-gold.vercel.app/judge) and click **Run All 4 Live Vectors** to verify live EVM behavior with zero wallet setup:
 
 | Vector | Execution | Expected On-Chain Result |
 | :--- | :--- | :--- |
