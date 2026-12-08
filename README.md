@@ -5,16 +5,14 @@
 <h1 align="center">Tessera</h1>
 
 <p align="center">
-  <strong>On-Chain Confirmation of Payee &amp; Gasless Stablecoin Settlement on QDay Aevum</strong>
+  <strong>On-Chain Confirmation of Payee & Gasless Stablecoin Settlement on QDay Aevum</strong>
 </p>
 
 <p align="center">
-  <a href="[https://explorer-test.qday.info/address/0x9ae827ED2f037224a25Aebb0dF30a933aa61264D](https://explorer-test.qday.info/address/0x9ae827ED2f037224a25Aebb0dF30a933aa61264D)">
-    <img src="[https://img.shields.io/badge/Network-QDay%20Aevum%20(44005)-21d2ed?style=flat-square&logoColor=0d0d0f](https://img.shields.io/badge/Network-QDay%20Aevum%20(44005)-21d2ed?style=flat-square&logoColor=0d0d0f)" alt="QDay Aevum 44005" />
-  </a>
-  <img src="[https://img.shields.io/badge/Identity-ERC--8004-111113?style=flat-square](https://img.shields.io/badge/Identity-ERC--8004-111113?style=flat-square)" alt="ERC-8004" />
-  <img src="[https://img.shields.io/badge/Gasless-EIP--3009-111113?style=flat-square](https://img.shields.io/badge/Gasless-EIP--3009-111113?style=flat-square)" alt="EIP-3009" />
-  <img src="[https://img.shields.io/badge/Frontend-Next.js%2016%20%2B%20viem-111113?style=flat-square](https://img.shields.io/badge/Frontend-Next.js%2016%20%2B%20viem-111113?style=flat-square)" alt="Next.js 16 + viem" />
+  <code>Network: QDay Aevum (44005)</code> ·
+  <code>Identity: ERC-8004</code> ·
+  <code>Gasless: EIP-3009</code> ·
+  <code>Stack: Next.js 16 + viem</code>
 </p>
 
 ---
@@ -45,8 +43,8 @@ Raw `0x` hex addresses make users vulnerable to **address poisoning** and clipbo
 ## Deployed Contracts (QDay Aevum Testnet)
 
 - **Chain ID:** `44005`
-- **RPC URL:** `[https://rpc-test.qday.info](https://rpc-test.qday.info)`
-- **Explorer:** `[https://explorer-test.qday.info](https://explorer-test.qday.info)`
+- **RPC URL:** `https://rpc-test.qday.info`
+- **Explorer:** `https://explorer-test.qday.info`
 
 | Contract | Address | Role |
 | :--- | :--- | :--- |
@@ -88,50 +86,3 @@ Open `/judge` and click **Run All 4 Live Vectors** to verify live EVM behavior w
         ├── components/
         └── lib/contracts.ts        # Chain config, ABIs & EIP-712 typed data
 ```
-
----
-
-## Local Development
-
-### Prerequisites
-- Node.js 20+
-- A funded QDay Aevum relayer key (`tQDAY` for gas + `tUSD8` for zero-wallet demo settlements)
-
-### Setup & Run
-
-```bash
-cd web
-npm install
-```
-
-Create `web/.env.local`:
-
-```env
-RELAYER_PRIVATE_KEY=0xYOUR_RELAYER_PRIVATE_KEY
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-For a production build check:
-
-```bash
-npm run build
-npm run start
-```
-
----
-
-## Deployment (Vercel)
-
-1. Import this repository into **Vercel**.
-2. Set **Root Directory** to `web`.
-3. Add `RELAYER_PRIVATE_KEY` under **Project Settings -> Environment Variables**.
-4. Deploy — `/`, `/app`, `/judge`, and `/api/relay` will be live immediately.
-
-> **Security Note:** Never commit `web/.env.local` or `contracts/.env` to version control.
