@@ -1,66 +1,26 @@
-## Foundry
+<p align="center">
+  <img src="../web/src/app/icon.svg" width="64" height="64" alt="Tessera Logo" />
+</p>
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+<h1 align="center">Tessera — Smart Contracts (Foundry)</h1>
 
-Foundry consists of:
+On-chain **Confirmation of Payee (CoP)** registry and gasless **EIP-3009** settlement guardrail deployed on **QDay Aevum Testnet (`44005`)**. See the [root README](../README.md) for full architecture and live demo instructions.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Contracts (`src/`)
 
-## Documentation
+| Contract | Deployed Address (QDay Aevum) | Description |
+| :--- | :--- | :--- |
+| **`PayeeRegistry8004.sol`** | [`0xFb70b24f1622fe1f4e5b9b1DD8f9ba49f0a60543`](https://explorer-test.qday.info/address/0xFb70b24f1622fe1f4e5b9b1DD8f9ba49f0a60543) | ERC-721 / ERC-8004 payee identity registry binding `@handles` to payout wallets with owner-controlled rotation and pause toggles. |
+| **`PayeeGuardRail.sol`** | [`0x9ae827ED2f037224a25Aebb0dF30a933aa61264D`](https://explorer-test.qday.info/address/0x9ae827ED2f037224a25Aebb0dF30a933aa61264D) | Atomic recipient verifier (`payVerified`, `payVerifiedGasless`), `keccak256` invoice replay lock, and on-chain receipt ledger. |
 
-https://book.getfoundry.sh/
+## Local Commands
 
-## Usage
+```bash
+# Build contracts
+forge build
 
-### Build
-
-```shell
-$ forge build
+# Run Foundry test suite
+forge test -vvv
 ```
 
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+> **Security Note:** Never commit `contracts/.env` containing deployment private keys.
